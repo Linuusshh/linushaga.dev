@@ -731,3 +731,37 @@ main {
     font-size: 3rem;
   }
 }
+
+/* On the narrowest screens the toggle moves up next to the logo instead of
+   wrapping onto a line of its own, and the nav links get a row to themselves.
+   .header-end steps out of the layout so its children join the header grid;
+   the HTML order (and so tab order and screen readers) stays the same. */
+@media (max-width: 400px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-end {
+    display: contents;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Slightly tighter spacing so the four links fit on one row down to 320px. */
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 0.45em;
+    white-space: nowrap;
+  }
+
+  .site-nav a + a::before {
+    margin-right: 0.45em;
+  }
+}
