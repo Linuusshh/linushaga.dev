@@ -620,13 +620,51 @@ main {
 }
 
 .tagline {
+  display: flex;
   margin: 16px 0 0;
   font-size: 1.05rem;
 }
 
+/* A flex item of its own, so a wrapped phrase lines up under the text, not the ">". */
 .tagline::before {
   content: "> ";
+  flex-shrink: 0;
+  white-space: pre;
   color: var(--accent);
+}
+
+/* The typewriter line. script.js adds an invisible copy of every phrase to the
+   same grid cell, so the line is always as tall as the longest phrase and the
+   content below doesn't move while phrases are typed and deleted. */
+.typer {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.typer > * {
+  grid-area: 1 / 1;
+}
+
+.typer-ghost {
+  visibility: hidden;
+}
+
+.typer-ghost .cursor {
+  animation: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .cursor {
